@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registro - Koyo</title>
+  <style>
+    /* Tus estilos existentes, asegurando que los colores se apliquen */
+    :root {
+      --primary-color: #5d3a9b; /* Morado oscuro para el fondo principal */
+      --secondary-color: #7b43a9; /* Morado intermedio para títulos y bordes */
+      --accent-color: #c087ff; /* Morado claro para el color de acento y hover */
+      --text-color: #f0f0f0; /* Texto claro para que contraste con los fondos oscuros */
+      --light-bg: rgba(255, 255, 255, 0.1); /* Fondo semitransparente para que se vea la imagen */
+      --border-color: rgba(255, 255, 255, 0.2); /* Borde semitransparente */
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: url('ti2025.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 20px;
+      margin: 0;
+      position: relative;
+      font-family: Arial, Helvetica, sans-serif; /* Asegurando que tu fuente base se mantenga */
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+
+    /* Estilos base (ajustados para usar tus variables de color) */
+    .card {
+      background: rgba(10, 10, 30, 0.6); /* Fondo semitransparente más oscuro */
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      width: 450px;
+      max-width: 100%; /* Para hacerlo más responsive */
+    }
+    h1 {
+      font-size: 24px; /* Un poco más grande para el título principal */
+      margin: 0 0 12px;
+      color: var(--accent-color); /* Color del título */
+    }
+    p.small {
+      font-size: 13px;
+      color: var(--text-color); /* Color del texto pequeño */
+      margin: 0 0 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 10px 0 6px;
+      color: var(--text-color); /* Color de las etiquetas */
+    }
+    input[type=text], input[type=email], input[type=password], select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color); /* Borde usando variable */
+      border-radius: 6px;
+      box-sizing: border-box;
+      background: var(--light-bg); /* Fondo de input usando variable */
+      color: var(--text-color); /* Texto del input usando variable */
+    }
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.7); /* Placeholder más claro */
+    }
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--primary-color); /* Botón usando variable */
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: var(--secondary-color); /* Hover del botón */
+    }
+    .link-btn { /* Este estilo parece no usarse en el HTML actual, pero lo mantengo */
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+    .error {
+      color: #ff6b6b; /* Un rojo más vibrante para errores */
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .foot {
+      font-size: 12px;
+      color: var(--text-color);
+      margin-top: 12px;
+    }
+
+    /* Nuevos estilos para el módulo de foto (ajustados a variables) */
+    .photo-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 2px dashed var(--border-color); /* Borde usando variable */
+      border-radius: 8px;
+      text-align: center;
+      background: var(--light-bg); /* Fondo usando variable */
+    }
+    .photo-section h3 {
+        color: var(--accent-color); /* Color del título de sección */
+    }
+
+    .photo-preview {
+      width: 400px;
+      height: 300px;
+      margin: 15px auto;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(255, 255, 255, 0.05); /* Fondo de preview */
+      border: 1px solid var(--border-color); /* Borde de preview */
+    }
+    .photo-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .photo-preview p {
+      color: var(--text-color); /* Color del texto de preview */
+      font-size: 14px;
+    }
+    .file-input {
+      display: none;
+    }
+    .upload-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--secondary-color); /* Botón de subida usando variable */
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+    .upload-btn:hover {
+      background: var(--primary-color); /* Hover del botón de subida */
+    }
+    .photo-info {
+      font-size: 12px;
+      color: var(--text-color); /* Color de la información de foto */
+      margin-top: 10px;
+    }
+
+    /* Estilos para la sección de juegos (ajustados a variables) */
+    .games-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid var(--border-color); /* Borde usando variable */
+      border-radius: 8px;
+      background-color: var(--light-bg); /* Fondo usando variable */
+    }
+    .games-section h3 {
+      margin: 0 0 15px;
+      font-size: 16px;
+      color: var(--accent-color); /* Color del título de sección */
+    }
+    .opinion-counter {
+      font-size: 12px;
+      text-align: right;
+      color: var(--text-color); /* Color del contador */
+      margin-top: 5px;
+    }
+    .opinion-counter.error-limit { /* Estilo para cuando se excede el límite */
+        color: #ff6b6b;
+    }
+    
+    /* Estilos para radio buttons y checkboxes */
+    fieldset {
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 10px;
+        margin-top: 15px;
+        color: var(--text-color);
+    }
+    legend {
+        color: var(--accent-color);
+        font-weight: bold;
+        padding: 0 5px;
+    }
+    fieldset label {
+        display: inline-block; /* Para que los radio buttons estén en línea */
+        margin-right: 15px;
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+    input[type="radio"], input[type="checkbox"] {
+        margin-right: 5px;
+    }
+    /* Estilos para el enlace de "Ya tienes cuenta" */
+    .foot a {
+        color: var(--accent-color); /* Color del enlace */
+    }
+    .foot a:hover {
+        color: #fff; /* Hover del enlace */
+    }
+
+    /* Media Queries para responsividad */
+    @media (max-width: 600px) {
+        .card {
+            width: 95%; /* Ocupa casi todo el ancho en móviles */
+            padding: 15px;
+        }
+        .photo-preview {
+            width: 100%; /* La vista previa ocupa el 100% del ancho */
+            height: 200px; /* Reducir altura para pantallas pequeñas */
+        }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Crear cuenta</h1>
+    <p class="small">Regístrate para acceder a nuestra plataforma. (Koyo)</p>
+
+    <div class="photo-section">
+      <h3 style="margin: 0 0 10px;">Foto de perfil</h3>
+      <p class="small" style="margin: 0 0 15px;">Sube una foto que se ajustará automáticamente a 400px</p>
+      
+      <div class="photo-preview" id="photoPreview">
+        <p>Vista previa de tu foto</p>
+      </div>
+      
+      <input type="file" id="photoUpload" class="file-input" accept="image/*">
+      <label for="photoUpload" class="upload-btn">Seleccionar foto</label>
+      
+      <p class="photo-info">La imagen se redimensionará automáticamente a 400px de ancho.</p>
+    </div>
+    
+    <div class="games-section">
+      <h3>Juegos favoritos y opiniones</h3>
+      
+      <label for="favorite-game">Selecciona tu juego en línea favorito:</label>
+      <select id="favorite-game" name="favorite-game">
+        <option value="">-- Selecciona un juego --</option>
+        <option value="fortnite">Fortnite</option>
+        <option value="lol">League of Legends</option>
+        <option value="cod">Call of Duty: Warzone</option>
+        <option value="minecraft">Minecraft</option>
+        <option value="valorant">Valorant</option>
+        <option value="amongus">Among Us</option>
+        <option value="csgo">Counter-Strike: Global Offensive</option>
+        <option value="fifa">FIFA 23</option>
+        <option value="rocketleague">Rocket League</option>
+        <option value="genshin">Genshin Impact</option>
+        <option value="dota2">Dota 2</option>
+        <option value="overwatch">Overwatch 2</option>
+        <option value="apex">Apex Legends</option>
+        <option value="pubg">PUBG: Battlegrounds</option>
+        <option value="wow">World of Warcraft</option>
+      </select>
+      
+      <label for="game-opinion" style="margin-top: 15px;">Tu opinión sobre este juego (opcional):</label>
+      <textarea id="game-opinion" name="game-opinion" placeholder="¿Qué es lo que más te gusta de este juego? ¿Recomendarías este juego a otros jugadores?"></textarea>
+      <div class="opinion-counter" id="opinion-counter">0/200 caracteres</div>
+    </div>
+
+    <form id="register-form" style="margin-top:12px"> <label for="username">Nombre de usuario</label>
+      <input id="username" name="username" type="text" required minlength="3" maxlength="10" placeholder="ej. juan123">
+
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com">
+
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" required minlength="6" maxlength="10" placeholder="mín. 6 caracteres">
+
+      <label for="confirm">Confirmar contraseña</label>
+      <input id="confirm" name="confirm" type="password" required minlength="6" maxlength="10" placeholder="contraseña">
+
+      <fieldset>
+        <legend>Sexo:</legend>
+        <label><input type="radio" name="sexo" value="masculino" required> Masculino</label>
+        <label><input type="radio" name="sexo" value="femenino"> Femenino</label>
+        <label><input type="radio" name="sexo" value="otro"> Otro</label>
+      </fieldset>
+
+      <label style="margin-top:8px"><input id="adult" name="adult" type="checkbox" required> Soy mayor de 18 años</label>
+      <label><input id="terms" name="terms" type="checkbox" required> Acepto los <a href="Terminos.html" target="_blank">términos y condiciones</a></label>
+
+      <div id="error" class="error" aria-live="polite"></div>
+
+      <div class="row">
+        <button class="btn" type="submit">Crear cuenta</button>
+      </div>
+
+      <div class="foot">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></div> </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const API_URL = 'http://localhost:3000/api'; // La URL base de tu API
+      const registerForm = document.getElementById('register-form'); // Referencia al formulario de registro
+
+      // Funcionalidad para la subida y ajuste de la foto
+      document.getElementById('photoUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        if (!file.type.match('image.*')) {
+          alert('Por favor, selecciona solo archivos de imagen.');
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            const maxWidth = 400;
+            let width = img.width;
+            let height = img.height;
+            
+            if (width > maxWidth) {
+              height = (height * maxWidth) / width;
+              width = maxWidth;
+            }
+            
+            canvas.width = width;
+            canvas.height = height;
+            
+            ctx.drawImage(img, 0, 0, width, height);
+            
+            const preview = document.getElementById('photoPreview');
+            preview.innerHTML = '';
+            
+            const previewImg = document.createElement('img');
+            previewImg.src = canvas.toDataURL('image/jpeg', 0.8); // Calidad 0.8 para JPG
+            preview.appendChild(previewImg);
+            
+            const info = document.createElement('p');
+            info.textContent = `Tamaño ajustado: ${Math.round(width)}x${Math.round(height)}px`;
+            info.style.marginTop = '10px';
+            info.style.fontSize = '12px';
+            info.style.color = 'var(--text-color)'; // Ajustado para usar variable
+            preview.appendChild(info);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      
+      // Contador de caracteres para la opinión
+      document.getElementById('game-opinion').addEventListener('input', function() {
+        const text = this.value;
+        const counter = document.getElementById('opinion-counter');
+        counter.textContent = `${text.length}/200 caracteres`;
+        
+        if (text.length > 200) {
+          counter.classList.add('error-limit'); // Añadir clase para estilo de error
+        } else {
+          counter.classList.remove('error-limit');
+        }
+      });
+
+      // --- INTEGRACIÓN DE LA LÓGICA DE REGISTRO DEL BACKEND AQUÍ ---
+      registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); // Evita el envío tradicional del formulario
+
+        const errorEl = document.getElementById('error');
+        errorEl.textContent = ''; // Limpiar errores previos
+
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim(); // Nuevo campo
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm').value; // Usar 'confirmPassword' para evitar conflictos
+        const adult = document.getElementById('adult').checked;
+        const terms = document.getElementById('terms').checked;
+        const sexo = document.querySelector('input[name="sexo"]:checked'); // Obtener el valor del radio button
+        const favoriteGame = document.getElementById('favorite-game').value;
+        const gameOpinion = document.getElementById('game-opinion').value;
+
+        // Validaciones del lado del cliente
+        if (password !== confirmPassword) {
+            errorEl.textContent = 'Las contraseñas no coinciden.';
+            return;
+        }
+        if (!adult) {
+            errorEl.textContent = 'Debes confirmar que eres mayor de 18 años.';
+            return;
+        }
+        if (!terms) {
+            errorEl.textContent = 'Debes aceptar los términos y condiciones.';
+            return;
+        }
+        if (!sexo) {
+            errorEl.textContent = 'Debes seleccionar tu sexo.';
+            return;
+        }
+        if (username.length < 3 || username.length > 10) {
+            errorEl.textContent = 'El nombre de usuario debe tener entre 3 y 10 caracteres.';
+            return;
+        }
+        if (password.length < 6 || password.length > 10) {
+            errorEl.textContent = 'La contraseña debe tener entre 6 y 10 caracteres.';
+            return;
+        }
+
+        try {
+            // Envío de datos al backend
+            const response = await fetch(`${API_URL}/auth/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                // Solo enviamos username y password a la API de autenticación,
+                // ya que es lo que espera tu `server.js` actual para `/auth/register`.
+                // Si quieres guardar los otros datos (email, sexo, juego, opinión, foto),
+                // deberías modificar tu `server.js` (tabla 'users' y la ruta de registro)
+                // para aceptar y almacenar esos campos también.
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                    // Por ahora, 'email', 'sexo', 'favoriteGame', 'gameOpinion', 'foto' no se envían
+                    // al backend porque la API de registro solo espera 'username' y 'password'.
+                    // Para enviarlos, tendrías que extender tu `server.js` y la tabla `users`.
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert(data.message || 'Usuario registrado con éxito.');
+                registerForm.reset(); // Limpiar el formulario
+                // Restablecer el contador de opinión y la vista previa de la foto
+                document.getElementById('opinion-counter').textContent = '0/200 caracteres';
+                document.getElementById('photoPreview').innerHTML = '<p>Vista previa de tu foto</p>';
+                document.getElementById('photoUpload').value = ''; // Limpiar el input de tipo file
+                // Opcional: Redirigir al usuario a la página de inicio de sesión
+                window.location.href = 'index.html'; 
+            } else {
+                alert(data.error || 'Error al registrarse. Inténtalo de nuevo.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            errorEl.textContent = 'Error de conexión al servidor. Asegúrate de que el servidor esté funcionando.';
+            alert('Error de conexión al servidor. Asegúrate de que el servidor esté funcionando.');
+        }
+      });
+      // --- FIN DE LA LÓGICA DE REGISTRO DEL BACKEND ---
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+:root {
+    --primary-color: #5d3a9b;
+    --secondary-color: #7b43a9;
+    --accent-color: #c087ff;
+    --text-color: #f0f0f0;
+    --light-bg: rgba(255, 255, 255, 0.1);
+    --border-color: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background: url('ti2025.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-color);
+    min-height: 100vh;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+header {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 20px 0 10px 0;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 20px;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 0;
+    margin: 0;
+}
+.menu a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+.menu a:hover {
+    color: #fff;
+}
+
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    background: rgba(10, 10, 30, 0.7);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 32px 20px;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    background: rgba(192, 135, 255, 0.12);
+}
+
+/* Responsive menu for mobile */
+@media (max-width: 700px) {
+    .menu ul {
+        flex-direction: column;
+        gap: 12px;
+    }
+    main {
+        margin: 20px 4px;
+        padding: 10px;
+    }
+    .card {
+        padding: 20px 8px;
+        font-size: 1rem;
+    }
+}
+
+/* Tipografía fluida */
+h1 {
+    font-size: clamp(1.5rem, 2.5vw, 3rem);
+}
+p {
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+}
+
+/* Agrega esto a tu estilos.css */
+.match {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.match-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.bet-panel {
+    background: rgba(10, 10, 30, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 24px;
+    margin-top: 8px;
+    padding: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
